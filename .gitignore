@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Vite
+.vite/
+
+# Env / local overrides
+.env
+.env.*
+*.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Cursor agent rules & local tooling (not for public repo)
+.cursor/
+
+# Internal documentation — private; showcase lives in release-docs/
+docs/
+
+# Test / coverage (if added later)
+coverage/
+.nyc_output/
