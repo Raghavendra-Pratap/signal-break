@@ -13,6 +13,7 @@ import {
   yawToDirection,
 } from './directionUtils'
 import { movementYaw, readGroundYawFromCamera, sceneCamera } from './movementYaw'
+import { isTouchPlayTarget } from './touchPlay'
 import type { Direction } from './types'
 import { useMazeGame } from './useMazeGame'
 
@@ -74,6 +75,7 @@ export function useMazeControls() {
     const stage = document.querySelector('.qr-maze-stage')
     if (!stage) return
 
+    const touchPlay = isTouchPlayTarget()
     const getCanvas = () => stage.querySelector('canvas')
 
     const onPointerLockChange = () => {
@@ -82,6 +84,7 @@ export function useMazeControls() {
     }
 
     const onMouseMove = (event: MouseEvent) => {
+      if (touchPlay) return
       const canvas = getCanvas()
       if (!canvas || document.pointerLockElement !== canvas) return
       if (!cameraModeUsesPointerLock(cameraModeRef.current)) return
@@ -106,6 +109,15 @@ export function useMazeControls() {
       }
 
       if (mouse.button !== 0) return
+
+      if (touchPlay) {
+        // Touch Flip is on the overlay; avoid accidental toggles while dragging look.
+        if (mode === 'topDown') {
+          mouse.preventDefault()
+          toggleRef.current()
+        }
+        return
+      }
 
       if (cameraModeUsesPointerLock(mode)) {
         if (document.pointerLockElement === canvas) {

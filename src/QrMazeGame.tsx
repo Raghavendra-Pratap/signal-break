@@ -5,7 +5,9 @@ import { CAMERA_VERTICAL_FOV, cameraModeUsesPointerLock } from './cameraConfig'
 import { MazeHamburgerMenu } from './MazeHamburgerMenu'
 import { MazeScene } from './MazeScene'
 import { MazeSidebar } from './MazeSidebar'
+import { MobileControls } from './MobileControls'
 import { QrMazeErrorBoundary } from './QrMazeErrorBoundary'
+import { isTouchPlayTarget } from './touchPlay'
 import { CaseMapScreen } from './screens/CaseMapScreen'
 import { CoverScreen } from './screens/CoverScreen'
 import { FinalScreen } from './screens/FinalScreen'
@@ -20,6 +22,7 @@ import './signal-break.css'
 
 function PointerLockHint() {
   const { pointerLocked, sessionComplete, cameraMode } = useMazeGame()
+  if (isTouchPlayTarget()) return null
   if (!cameraModeUsesPointerLock(cameraMode) || pointerLocked || sessionComplete) return null
 
   return (
@@ -65,6 +68,7 @@ function MazeGameInner() {
           <MazeHamburgerMenu />
         </div>
         <PointerLockHint />
+        <MobileControls />
         <Suspense fallback={<div className="qr-maze-loading">Loading maze…</div>}>
           <Canvas
             shadows
